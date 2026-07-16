@@ -1,0 +1,1248 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ครั้งที่ 2 Modern JavaScript + เตรียมเครื่องมือ | 520 341 Client Side Web Programming</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f9fc; --card:#ffffff; --ink:#1f2937; --muted:#6b7280;
+  --brand:#2f6e5b; --brand-soft:#d9ebe3; --accent:#0f766e; --accent-soft:#ccfbf1;
+  --warn-bg:#fef9c3; --warn-border:#facc15;
+  --code-bg:#1e293b; --code-ink:#e2e8f0; --line:#e5e7eb;
+  --tip-bg:#ecfdf5; --tip-border:#34d399;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Sarabun',-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:17px}
+h1,h2,h3,h4{font-family:'Prompt','Sarabun',sans-serif;line-height:1.4}
+.hero{background:linear-gradient(135deg,#1c4a3c,#2f7359 55%,#57a388);color:#fff;padding:48px 24px 40px;text-align:center}
+.hero .course{font-size:15px;letter-spacing:.5px;opacity:.9;margin-bottom:8px}
+.hero h1{margin:0 0 10px;font-size:clamp(24px,4vw,38px)}
+.hero .sub{font-size:17px;opacity:.92;max-width:760px;margin:0 auto}
+.hero .meta{display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.hero .chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:4px 14px;border-radius:999px;font-size:14px}
+.wrap{max-width:960px;margin:0 auto;padding:28px 20px 80px}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin:26px 0 34px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.toc h2{margin:0 0 10px;font-size:19px;color:var(--brand)}
+.toc ol{margin:0;padding-left:22px;columns:2;column-gap:36px}
+.toc li{margin:4px 0;break-inside:avoid}
+.toc a{color:var(--ink);text-decoration:none}
+.toc a:hover{color:var(--brand);text-decoration:underline}
+@media(max-width:640px){.toc ol{columns:1}}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 30px;margin:0 0 26px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+section h2{font-size:24px;color:var(--brand);border-bottom:3px solid var(--brand-soft);padding-bottom:8px;margin-top:4px}
+section h3{font-size:20px;color:#0f172a;margin-top:30px}
+section h4{font-size:17px;color:#334155}
+.part-label{display:inline-block;background:var(--brand);color:#fff;font-family:'Prompt';font-size:13px;padding:2px 12px;border-radius:999px;margin-bottom:6px;letter-spacing:.5px}
+.filename{display:inline-block;background:#334155;color:#fbbf24;font-family:'JetBrains Mono',monospace;font-size:13px;padding:3px 12px;border-radius:8px 8px 0 0;margin:14px 0 0}
+.codebox{position:relative;margin:0 0 18px}
+.codebox.no-name{margin-top:14px}
+.codebox pre{margin:0;background:var(--code-bg);color:var(--code-ink);padding:18px 20px;border-radius:10px;overflow-x:auto;font-family:'JetBrains Mono','Courier New',monospace;font-size:14.5px;line-height:1.7;tab-size:2}
+.filename + .codebox pre{border-top-left-radius:0}
+.copy-btn{position:absolute;top:10px;right:10px;background:#475569;color:#e2e8f0;border:1px solid #64748b;border-radius:8px;font-family:'Sarabun';font-size:13px;padding:4px 12px;cursor:pointer;opacity:.85;transition:.15s}
+.copy-btn:hover{background:var(--brand);opacity:1}
+.copy-btn.copied{background:#059669;border-color:#059669;color:#fff}
+.output{background:#f1f5f9;border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:10px 16px;margin:-8px 0 18px;font-family:'JetBrains Mono',monospace;font-size:14px;color:#0f172a;white-space:pre-wrap}
+.output::before{content:"ผลลัพธ์";display:block;font-family:'Prompt';font-size:12.5px;color:var(--accent);font-weight:600;margin-bottom:2px}
+.tip{background:var(--tip-bg);border:1px solid var(--tip-border);border-radius:10px;padding:12px 18px;margin:16px 0}
+.tip b:first-child{color:#047857}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-border);border-radius:10px;padding:12px 18px;margin:16px 0}
+.warn b:first-child{color:#a16207}
+.analogy{background:#eff6ff;border:1px dashed #60a5fa;border-radius:10px;padding:12px 18px;margin:16px 0}
+.analogy b:first-child{color:var(--brand)}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:15.5px;background:#fff}
+th{background:var(--brand);color:#fff;font-family:'Prompt';font-weight:500;padding:9px 12px;text-align:left}
+td{border:1px solid var(--line);padding:8px 12px;vertical-align:top}
+tr:nth-child(even) td{background:#f8fafc}
+code:not(pre code){background:#e7f2ec;color:#275c4b;padding:1px 7px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:.88em}
+.lab{border:2px solid var(--accent);background:#f0fdfa}
+.lab h2{color:var(--accent);border-bottom-color:var(--accent-soft)}
+.lab-task{background:#fff;border:1px solid #99f6e4;border-radius:10px;padding:16px 20px;margin:16px 0}
+.lab-task .lv{display:inline-block;font-family:'Prompt';font-size:12.5px;background:var(--accent);color:#fff;border-radius:999px;padding:2px 12px;margin-bottom:6px}
+details{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:10px 0}
+details summary{cursor:pointer;font-weight:600;color:var(--brand);font-family:'Prompt'}
+details[open]{padding-bottom:4px}
+.cheat h2{color:#1c4a3c;border-bottom-color:#d9ebe3}
+.cheat th{background:#40826d}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:10px 0 40px}
+.top-link{position:fixed;right:18px;bottom:18px;background:var(--brand);color:#fff;border-radius:999px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:20px;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+@media print{.copy-btn,.top-link{display:none}section{box-shadow:none;break-inside:avoid-page}}
+</style>
+</head>
+<body id="top">
+
+<div class="hero">
+  <div class="course">520 341 การเขียนโปรแกรมแบบเว็บฝั่งไคลเอนต์ (Client Side Web Programming)</div>
+  <h1>ครั้งที่ 2 · Modern JavaScript + เตรียมเครื่องมือ</h1>
+  <div class="sub">ติดตั้งเครื่องมือให้พร้อมใช้งาน ทบทวนพื้นฐาน JavaScript และ JavaScript ยุคใหม่ (ES6+) ที่ใช้เขียน React ในสัปดาห์ถัด ๆ ไป</div>
+  <div class="meta">
+    <span class="chip">📅 พฤหัสบดี 16 ก.ค. 2569</span>
+    <span class="chip">💻 เอกสารประกอบการสอน</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+<div class="toc">
+  <h2>สารบัญ</h2>
+  <ol>
+    <li><a href="#s1">สมัคร GitHub และสร้าง Repository</a></li>
+    <li><a href="#s2">เปิด Codespace ด้วย VS Code ในเครื่อง</a></li>
+    <li><a href="#s3">VS Code Extension ที่ควรมี</a></li>
+    <li><a href="#s4">วิธีรัน JavaScript 3 แบบ</a></li>
+    <li><a href="#s5">คำสั่ง (Statements) และคอมเมนต์</a></li>
+    <li><a href="#s6">บล็อกโค้ด (Code Blocks)</a></li>
+    <li><a href="#s7">ตัวแปร: var, let, const</a></li>
+    <li><a href="#s8">ชนิดข้อมูล (Data Types)</a></li>
+    <li><a href="#s9">ตัวดำเนินการ (Operators)</a></li>
+    <li><a href="#s10">ฟังก์ชัน (Functions)</a></li>
+    <li><a href="#s11">ออบเจ็กต์ (Objects)</a></li>
+    <li><a href="#s12">Template Literals</a></li>
+    <li><a href="#s13">Arrow Functions เชิงลึก</a></li>
+    <li><a href="#s14">Destructuring</a></li>
+    <li><a href="#s15">Spread และ Rest</a></li>
+    <li><a href="#s16">เมธอดจัดการ Array ยุคใหม่</a></li>
+    <li><a href="#s17">Classes</a></li>
+    <li><a href="#s18">Modules (import / export)</a></li>
+    <li><a href="#s19">ของใหม่ที่เจอบ่อยใน React</a></li>
+    <li><a href="#lab">Lab ท้ายบท (คาบปฏิบัติ)</a></li>
+    <li><a href="#hw">การส่งงานท้ายคาบ</a></li>
+    <li><a href="#cheat">Cheat Sheet สรุปท้ายบท</a></li>
+  </ol>
+</div>
+
+<section id="s1">
+  <span class="part-label">PART A · เตรียมเครื่องมือ</span>
+  <h2>1. สมัคร GitHub และสร้าง Repository</h2>
+  <p>เทอมนี้เราเขียนโค้ดผ่าน <b>VS Code บนเครื่องของตัวเอง</b>เป็นหลัก โดยมี <b>GitHub Codespaces</b> เป็นพื้นที่ทำงานเบื้องหลัง (Node.js และเครื่องมือครบ ไม่ต้องติดตั้งเอง) โค้ดทุกสัปดาห์เก็บบน GitHub ส่งงานเป็นลิงก์ repo เครื่องพังงานไม่หาย และถ้าวันไหนใช้เครื่องตัวเองไม่ได้ ก็เปิดทำงานต่อบนเบราว์เซอร์ได้ทันที (หัวข้อ 2.3) เริ่มจากสมัคร GitHub ก่อน</p>
+  <ol>
+    <li>เข้า <code>https://github.com</code> → กด <b>Sign up</b> สมัครด้วยอีเมล (แนะนำอีเมลมหาวิทยาลัย สมัคร <b>GitHub Student Developer Pack</b> ต่อได้ ได้สิทธิ์เพิ่มอีกหลายอย่าง)</li>
+    <li>ล็อกอินแล้ว กดปุ่ม <b>+</b> มุมขวาบน → <b>New repository</b></li>
+    <li>ตั้งชื่อ เช่น <code>fe-programming69</code> → เลือก <b>Public</b> → ติ๊ก <b>Add a README file</b> → กด <b>Create repository</b></li>
+  </ol>
+  <div class="tip"><b>Repository (repo) คืออะไร?</b> คือ "โฟลเดอร์โปรเจกต์ที่ฝากไว้บน GitHub" เราจะใช้ repo เดียวนี้เก็บงานทุกสัปดาห์ของวิชานี้ แยกเป็นโฟลเดอร์ <code>week02-lab</code>, <code>week03-lab</code>, ... ไปเรื่อย ๆ</div>
+</section>
+
+<section id="s2">
+  <h2>2. เปิด Codespace ด้วย VS Code ในเครื่อง</h2>
+  <p>เราจะใช้ <b>GitHub Codespaces</b> เป็นพื้นที่ทำงาน (Node.js, Git และไฟล์งานทั้งหมดอยู่บนคลาวด์ ไม่ต้องติดตั้งเพิ่ม ไม่ต้อง clone) โดยเปิดใช้ผ่าน <b>VS Code ที่ติดตั้งในเครื่องเรา</b>เป็นหลัก</p>
+
+  <h3>2.1 ติดตั้ง VS Code</h3>
+  <ol>
+    <li>เข้าเว็บ <code>https://code.visualstudio.com</code> → กด <b>Download</b> ให้ตรงกับระบบปฏิบัติการ (Windows / macOS) → ติดตั้งตามขั้นตอนปกติ</li>
+  </ol>
+
+  <h3>2.2 สร้าง Codespace แล้วเปิดใน VS Code เครื่องเรา</h3>
+  <ol>
+    <li>จากหน้า repo ที่เพิ่งสร้าง กดปุ่มสีเขียว <b>&lt;&gt; Code</b> → แท็บ <b>Codespaces</b> → กด <b>Create codespace on main</b> (ครั้งแรกจะเปิดขึ้นมาในเบราว์เซอร์ก่อน รอประมาณ 30–60 วินาที)</li>
+    <li>กดเมนู <b>≡</b> มุมซ้ายบน → <b>Open in VS Code Desktop</b> เบราว์เซอร์จะขอสลับไปเปิดโปรแกรม VS Code ในเครื่อง</li>
+    <li>ครั้งแรก VS Code จะติดตั้ง extension <b>GitHub Codespaces</b> และให้ล็อกอิน GitHub กดอนุญาตตามที่ขึ้นมาได้เลย (ทำครั้งเดียว)</li>
+    <li>เสร็จแล้วจะได้ VS Code ในเครื่องที่ต่อตรงกับ Codespace: แถบไฟล์ซ้าย, พื้นที่เขียนโค้ดกลาง, Terminal ด้านล่าง ทุกอย่างที่พิมพ์รันอยู่บน Codespace</li>
+    <li>ครั้งต่อไป: เปิด VS Code → ไอคอน <b>Remote Explorer</b> ด้านซ้าย → เลือก Codespace เดิม (หรือเข้า <code>https://github.com/codespaces</code> → ปุ่ม <b>…</b> → <b>Open in Visual Studio Code</b>)</li>
+  </ol>
+  <p><b>Node.js ติดตั้งมาให้แล้วใน Codespace</b> พิสูจน์ได้ทันที เปิด Terminal (กด <code>Ctrl + `</code>) แล้วพิมพ์:</p>
+  <div class="codebox no-name no-copy"><pre>node -v
+npm -v</pre></div>
+  <div class="output">v20.15.1
+10.7.0   (ตัวเลขเวอร์ชันอาจไม่ตรงกับในเอกสาร ขอแค่ขึ้นตัวเลขถือว่าพร้อมใช้)</div>
+  <div class="analogy"><b>Node.js คืออะไร?</b> ปกติ JavaScript จะรันอยู่ในเบราว์เซอร์ แต่ Node.js คือโปรแกรมที่ทำให้รัน JavaScript ได้<b>โดยไม่ต้องเปิดหน้าเว็บ</b> ถ้า JavaScript คือ "ภาษาพูด" เบราว์เซอร์กับ Node.js ก็คือ "คนที่ฟังภาษานี้รู้เรื่อง" ทั้งคู่ และเครื่องมือของ React (เช่น <code>npm</code>, <code>vite</code>) ที่จะใช้ตั้งแต่สัปดาห์ที่ 4 ล้วนทำงานบน Node.js ทั้งสิ้น</div>
+
+  <h3>2.3 ทางเลือก: ใช้บนเบราว์เซอร์ล้วน ๆ</h3>
+  <p>วันไหนใช้เครื่องคนอื่น เครื่องแล็บ หรือติดตั้งโปรแกรมไม่ได้ เปิด <code>https://github.com/codespaces</code> แล้วกดเปิด Codespace ตัวเดิม<b>ในเบราว์เซอร์</b>ได้เลย หน้าตา เครื่องมือ และไฟล์งานเหมือนกันทุกประการ เพราะเป็น Codespace ตัวเดียวกัน</p>
+
+  <h3>2.4 คำสั่ง Terminal ที่ใช้บ่อย</h3>
+  <p>เปิด Terminal ใน VS Code ด้วย <code>Ctrl + `</code> (Terminal นี้รันอยู่บน Codespace ซึ่งเป็น Linux ใช้คำสั่งชุดเดียวกันไม่ว่าจะเปิดจากเครื่องหรือเบราว์เซอร์) คำสั่งพื้นฐานชุดนี้ใช้ได้ตลอดทั้งเทอม (สร้างไฟล์/โฟลเดอร์ผ่านการคลิกขวาที่แถบไฟล์ก็ได้ แต่พิมพ์คำสั่งเร็วกว่าและได้ฝึกของจริง)</p>
+  <table>
+    <tr><th>คำสั่ง</th><th>ทำอะไร</th><th>ตัวอย่าง</th></tr>
+    <tr><td><code>pwd</code></td><td>บอกว่าตอนนี้อยู่โฟลเดอร์ไหน</td><td><code>pwd</code></td></tr>
+    <tr><td><code>ls</code></td><td>ดูรายชื่อไฟล์ในโฟลเดอร์ปัจจุบัน</td><td><code>ls</code></td></tr>
+    <tr><td><code>cd</code></td><td>ย้ายเข้าโฟลเดอร์ (<code>cd ..</code> = ถอยกลับ)</td><td><code>cd week02</code></td></tr>
+    <tr><td><code>mkdir</code></td><td>สร้างโฟลเดอร์ใหม่</td><td><code>mkdir week02</code></td></tr>
+    <tr><td><code>touch</code></td><td>สร้างไฟล์เปล่า</td><td><code>touch playground.html</code></td></tr>
+    <tr><td><code>node</code></td><td>รันไฟล์ JavaScript</td><td><code>node testjs.js</code></td></tr>
+    <tr><td><code>clear</code></td><td>ล้างหน้าจอ Terminal</td><td><code>clear</code></td></tr>
+  </table>
+  <p>ลองต่อเนื่องกันทั้งชุด เตรียมพื้นที่งานของสัปดาห์นี้ด้วยคำสั่งล้วน ๆ:</p>
+  <div class="codebox no-name no-copy"><pre>pwd                    # เช็คว่าอยู่ที่ root ของ repo
+mkdir week02           # สร้างโฟลเดอร์งานสัปดาห์นี้
+cd week02              # เข้าไปข้างใน
+touch playground.html  # สร้างไฟล์สนามทดลอง
+ls                     # ต้องเห็น playground.html
+cd ..                  # ถอยกลับมาที่ root</pre></div>
+
+  <h3>2.5 บันทึกงานขึ้น GitHub git 3 จังหวะ</h3>
+  <p>สิ่งสำคัญที่ต้องรู้: ไฟล์ที่แก้ใน Codespace <b>ยังไม่ขึ้น GitHub อัตโนมัติ</b> ต้องสั่ง "บันทึกฉบับถาวร" เองด้วย Git ซึ่งใช้แค่ 3 คำสั่งนี้วนไปทั้งเทอม</p>
+  <div class="codebox no-name no-copy"><pre>git add .                              # จังหวะ 1: เลือกไฟล์ทั้งหมดที่แก้
+git commit -m "ทำ lab สัปดาห์ที่ 2"     # จังหวะ 2: บันทึกพร้อมข้อความกำกับ
+git push                               # จังหวะ 3: ส่งขึ้น GitHub</pre></div>
+  <p>คำสั่งเสริมที่ควรรู้จักไว้:</p>
+  <table>
+    <tr><th>คำสั่ง</th><th>ทำอะไร</th></tr>
+    <tr><td><code>git status</code></td><td>เช็คว่ามีไฟล์ไหนแก้แล้วยังไม่ commit (ตัวหนังสือแดง = ยังไม่ add, เขียว = add แล้ว)</td></tr>
+    <tr><td><code>git log --oneline</code></td><td>ดูประวัติ commit แบบย่อ บรรทัดละครั้ง</td></tr>
+    <tr><td><code>git pull</code></td><td>ดึงเวอร์ชันล่าสุดจาก GitHub ลงมา (ใช้เมื่อไปแก้ไฟล์บนเว็บ GitHub มา)</td></tr>
+  </table>
+  <div class="tip"><b>ข้อดีของ Codespaces:</b> ไม่ต้องตั้งค่ารหัสผ่านหรือ token ใด ๆ Git ใน Codespace ล็อกอินเป็นบัญชีเราให้เรียบร้อยแล้ว พิมพ์ <code>git push</code> ได้ทันที และถ้าไม่ถนัดพิมพ์ ใช้แถบ <b>Source Control</b> (ไอคอนกิ่งไม้ด้านซ้าย) พิมพ์ข้อความ → กด <b>Commit</b> → <b>Sync Changes</b> ได้ผลเหมือนกันทุกประการ</div>
+  <div class="warn"><b>นิสัยที่อยากให้ติด:</b> จบคาบทุกครั้ง <code>git add .</code> → <code>git commit -m "..."</code> → <code>git push</code> แล้วเปิดหน้า repo บนเว็บเช็คว่าไฟล์ขึ้นจริง งานที่ยังไม่ push ถือว่ายังไม่ได้ส่ง</div>
+
+  <h3>2.6 ทางเลือกเสริม: ติดตั้งทุกอย่างในเครื่อง (ทำงานออฟไลน์ได้)</h3>
+  <p>ใครอยากทำงานได้แม้ไม่มีอินเทอร์เน็ต ให้ติดตั้งเพิ่ม 2 ตัวคือ <b>Node.js</b> (จาก <code>https://nodejs.org</code> เลือกเวอร์ชัน LTS) และ <b>Git</b> (จาก <code>https://git-scm.com</code>) จากนั้นใน VS Code กด <code>F1</code> → <b>Git: Clone</b> → เลือก repo <code>fe-programming69</code> มาไว้ในเครื่อง วิธีใช้งานที่เหลือเหมือนกันทุกประการ (ถ้าคำสั่ง <code>node -v</code> ขึ้น "command not found" ให้ปิด-เปิด VS Code ใหม่ 1 รอบ)</p>
+</section>
+
+<section id="s3">
+  <h2>3. VS Code Extension ที่ควรมี</h2>
+  <p>Extension คือส่วนเสริมของ VS Code ที่ติดตั้งเพิ่มได้จาก Marketplace และเพราะ Codespaces ก็คือ VS Code (ที่รันบนคลาวด์) จึงติดตั้งจากแถบเดียวกัน วิธีเดียวกันทุกประการ เปิดแถบ Extensions (ไอคอนสี่เหลี่ยม 4 ชิ้นด้านซ้าย หรือกด <code>Ctrl+Shift+X</code>) แล้วติดตั้ง 2 ตัวนี้ ติดครั้งเดียวอยู่กับ Codespace ตัวนั้นตลอด</p>
+  <h3>3.1 Code Runner รันไฟล์ .js ได้ในคลิกเดียว</h3>
+  <ol>
+    <li>ค้นหาคำว่า <b>Code Runner</b> (ผู้พัฒนา Jun Han) แล้วกด <b>Install</b></li>
+    <li>เมื่อติดตั้งแล้ว จะมีปุ่ม <b>▶ Play</b> ปรากฏที่มุมขวาบนของไฟล์</li>
+    <li>เปิดไฟล์ <code>.js</code> แล้วกด ▶ (หรือกด <code>Ctrl+Alt+N</code>) ผลลัพธ์จะแสดงในแถบ OUTPUT ด้านล่าง</li>
+  </ol>
+  <p>ทดสอบด้วยไฟล์นี้:</p>
+  <div class="filename">testjs.js</div>
+  <div class="codebox"><pre>// กำหนดฟังก์ชันชื่อ greet
+function greet(name) {
+  console.log("Hello, " + name + "!");
+  console.log("Welcome to JavaScript programming.");
+}
+
+// เรียกใช้ฟังก์ชันพร้อมส่งค่าพารามิเตอร์
+greet("Alice");</pre></div>
+  <div class="output">Hello, Alice!
+Welcome to JavaScript programming.</div>
+  <h3>3.2 Live Server เปิดหน้าเว็บแบบรีเฟรชอัตโนมัติ</h3>
+  <p>ค้นหา <b>Live Server</b> (Ritwick Dey) แล้ว Install จากนั้นคลิกขวาที่ไฟล์ <code>.html</code> เลือก <b>Open with Live Server</b> หน้าเว็บจะเปิดขึ้นมา และ<b>รีเฟรชเองทุกครั้งที่เรากดบันทึกไฟล์</b> สะดวกมากตอนฝึกบทที่ 3 เรื่อง DOM</p>
+  <div class="tip"><b>บน Codespaces:</b> พอสั่ง Open with Live Server ระบบจะขึ้นแจ้งเตือนมุมขวาล่างว่ามีการ forward port <b>5500</b> กด <b>Open in Browser</b> ได้เลย หน้าเว็บของเราจะเปิดในแท็บใหม่ (ดูรายการ port ทั้งหมดได้ที่แท็บ <b>PORTS</b> ข้าง Terminal)</div>
+</section>
+
+<section id="s4">
+  <h2>4. วิธีรัน JavaScript 3 แบบ</h2>
+  <p>สรุปให้ชัดก่อนเริ่มเขียน โค้ด JavaScript หนึ่งชิ้น รันได้ 3 ช่องทาง เลือกใช้ตามสถานการณ์</p>
+  <table>
+    <tr><th>วิธี</th><th>ทำอย่างไร</th><th>เหมาะกับ</th></tr>
+    <tr><td><b>1. ใน Console ของเบราว์เซอร์</b></td><td>เปิดหน้าเว็บใดก็ได้ → คลิกขวา → Inspect → แท็บ <b>Console</b> → พิมพ์โค้ดแล้ว Enter</td><td>ทดลองคำสั่งสั้น ๆ เร็ว ๆ</td></tr>
+    <tr><td><b>2. ผ่านไฟล์ HTML</b> ★ ใช้เป็นหลักในบทนี้</td><td>เขียนโค้ดในแท็ก <code>&lt;script&gt;</code> แล้วเปิดด้วย Live Server (บน Codespaces กด Open in Browser จากแจ้งเตือน forward port)</td><td>เห็น HTML + JavaScript ทำงานร่วมกัน (หัวข้อ 4.1)</td></tr>
+    <tr><td><b>3. ด้วย Node.js</b></td><td>บันทึกเป็นไฟล์ <code>.js</code> แล้วพิมพ์ <code>node ชื่อไฟล์.js</code> ใน Terminal ของ Codespace หรือกดปุ่ม ▶ ของ Code Runner</td><td>รันสคริปต์ล้วน ๆ ที่ไม่เกี่ยวกับหน้าเว็บ</td></tr>
+  </table>
+  <p>ให้ลองวิธีที่ 1 กับ 3 เล็กน้อย ประมาณ 2-3 ตัวอย่างแรก: ไฟล์ <code>testjs.js</code> ในหัวข้อ 3.1 รันด้วย Node ผ่าน Terminal แบบนี้</p>
+  <div class="codebox no-name no-copy"><pre>node testjs.js</pre></div>
+  <p>และลองพิมพ์คำสั่งสั้น ๆ ใน Console ของเบราว์เซอร์ดูสักครั้ง เช่น <code>5 + 6</code> แล้วกด Enter จากนั้นเนื้อหาส่วนที่เหลือของบทนี้ เราจะดูผลลัพธ์<b>ผ่านหน้าเว็บ</b>เป็นหลัก ตามหัวข้อถัดไป</p>
+
+  <h3>4.1 สร้างสนามทดลอง playground.html ดูผลลัพธ์บนหน้าเว็บ</h3>
+  <p>เตรียม "สนามทดลอง" เป็นหน้าเว็บ 1 หน้า ใช้ลองโค้ดทุกตัวอย่างในบทนี้ ข้อดีคือได้เห็น HTML กับ JavaScript ทำงานร่วมกันจริง ๆ แก้โค้ดแล้วกดบันทึก ผลลัพธ์เด้งบนหน้าเว็บทันที</p>
+  <ol>
+    <li>ใน Codespace สร้างโฟลเดอร์ <code>week02</code> แล้วสร้างไฟล์ <code>playground.html</code> ข้างใน (คลิกขวา → New File… หรือใช้คำสั่ง <code>mkdir week02</code> + <code>touch week02/playground.html</code> ตามหัวข้อ 2.1)</li>
+    <li>copy โค้ดทั้งหมดนี้ไปวาง แล้วบันทึก</li>
+  </ol>
+  <div class="filename">playground.html</div>
+  <div class="codebox"><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="th"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;title&gt;JS Playground&lt;/title&gt;
+&lt;style&gt;
+  body { font-family: sans-serif; max-width: 720px; margin: 24px auto; }
+  #output { background: #eef6f1; border-left: 4px solid #2f6e5b; padding: 14px 18px;
+            white-space: pre-wrap; font-family: monospace; font-size: 15px; min-height: 60px; }
+  .error { color: crimson; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h1&gt;🧪 JS Playground&lt;/h1&gt;
+&lt;p&gt;ผลลัพธ์ของ console.log ทุกบรรทัดจะมาแสดงในกรอบนี้ (แก้โค้ดแล้วกด Ctrl+S หน้าจะรีเฟรชเอง)&lt;/p&gt;
+&lt;pre id="output"&gt;&lt;/pre&gt;
+
+&lt;script&gt;
+// ===== ตัวช่วยแสดงผล: พาผลของ console.log มาแสดงบนหน้าเว็บ =====
+// (ยังแสดงใน Console ปกติด้วย / ยังไม่ต้องเข้าใจส่วนนี้ สัปดาห์หน้าเรื่อง DOM จะเข้าใจเอง)
+const output = document.getElementById("output");
+const _log = console.log;
+console.log = function(...args) {
+  _log(...args);
+  output.textContent += args.map(a =&gt;
+    typeof a === "object" &amp;&amp; a !== null ? JSON.stringify(a) : String(a)
+  ).join(" ") + "\n";
+};
+window.onerror = function(message) {
+  const line = document.createElement("span");
+  line.className = "error";
+  line.textContent = "❌ " + message + "\n";
+  output.appendChild(line);
+};
+// ===== จบตัวช่วย (อย่าลบส่วนบนนี้) =====
+
+// 👇 ลบโค้ดทดลองเก่า แล้ววางตัวอย่างใหม่ใต้บรรทัดนี้ 👇
+
+console.log("พร้อมทดลองแล้ว!");
+
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre></div>
+  <ol start="3">
+    <li>คลิกขวาที่ไฟล์ → <b>Open with Live Server</b> (Codespaces จะ forward port ให้ กด <b>Open in Browser</b>) จะเห็นข้อความ "พร้อมทดลองแล้ว!" ในกรอบสีเขียว</li>
+    <li>เจอกล่องโค้ดที่มีปุ่ม <b>📋 Copy</b> ตัวไหน → วางแทนที่โค้ดทดลองเดิม (ใต้บรรทัด 👇) → กด <code>Ctrl+S</code> → หน้าเว็บรีเฟรชเองและแสดงผลทันที เทียบกับกล่อง "ผลลัพธ์" ในเอกสาร ลองแก้ตัวเลข แก้ข้อความ แล้วบันทึกซ้ำได้เลย</li>
+  </ol>
+  <p>ตัวช่วยด้านบนของ script จะพาผลของ <code>console.log</code> ทุกบรรทัดมาแสดงในกรอบบนหน้าเว็บ และถ้าโค้ดพัง จะเห็นข้อความ error สีแดงบนหน้าเว็บเช่นกัน (เปิด Console คู่ไปด้วยก็ได้ เห็นผลทั้งสองที่)</p>
+  <div class="warn"><b>กติกาสำคัญของสนามทดลอง:</b> วางตัวอย่างใหม่ให้<b>แทนที่โค้ดทดลองเก่า</b>เฉพาะส่วนใต้บรรทัด 👇 (อย่าลบตัวช่วยด้านบน) เพราะหลายตัวอย่างประกาศตัวแปรชื่อเดียวกัน เช่น <code>let x</code> ซ้ำกัน ถ้าวางต่อกันจะเจอ error "already been declared" ตัวอย่างส่วนใหญ่รันจบในตัวเอง ยกเว้นบล็อกที่มีคอมเมนต์ ⚠ บอกว่า "วางต่อท้าย" ให้วางต่อจากตัวอย่างก่อนหน้าแทน</div>
+  <div class="tip"><b>หมายเหตุ:</b> ข้อมูลชนิดพิเศษบางตัว (เช่น Map, Set) กรอบบนหน้าเว็บจะแสดงแบบย่อ ถ้าอยากเห็นรายละเอียดเต็ม ๆ ให้ดูใน Console ควบคู่กัน และไฟล์ <code>.js</code> เดี่ยว ๆ ยังรันด้วย <code>node</code> ได้เสมอเหมือนเดิม</div>
+</section>
+
+<section id="s5">
+  <span class="part-label">PART B · พื้นฐาน JavaScript</span>
+  <div class="tip"><b>โหมดลงมือทำ:</b> ตั้งแต่หัวข้อนี้จนจบบท ทุกกล่องโค้ดที่มีปุ่ม 📋 Copy ให้วางลงส่วนทดลองของ <code>playground.html</code> (ใต้บรรทัด 👇) แล้วกด Ctrl+S ดูผลลัพธ์บนหน้าเว็บทันที (วิธีตั้งไฟล์อยู่ในหัวข้อ 4.1)</div>
+  <h2>5. คำสั่ง (Statements) และคอมเมนต์</h2>
+  <p>โปรแกรม JavaScript คือ <b>ลิสต์ของคำสั่ง (statements)</b> ที่คอมพิวเตอร์ทำงานทีละบรรทัดจากบนลงล่าง แต่ละคำสั่งประกอบด้วย ค่า (values), ตัวดำเนินการ (operators), นิพจน์ (expressions), คำสำคัญ (keywords) และคอมเมนต์ (comments)</p>
+  <div class="codebox no-name"><pre>let x = 5;       // คำสั่งที่ 1: สร้างตัวแปร x เก็บค่า 5
+let y = 6;       // คำสั่งที่ 2: สร้างตัวแปร y เก็บค่า 6
+let z = x + y;   // คำสั่งที่ 3: บวก x กับ y แล้วเก็บใน z
+console.log(z);  // คำสั่งที่ 4: แสดงค่า z</pre></div>
+  <div class="output">11</div>
+  <h3>เครื่องหมาย ; (Semicolon)</h3>
+  <p>ใช้ <code>;</code> ปิดท้ายเพื่อบอกว่า "จบคำสั่งนี้แล้ว" เราจึงเขียนหลายคำสั่งในบรรทัดเดียวก็ได้ ซึ่งมีความหมายเหมือนการเขียนแยกทีละบรรทัด</p>
+  <div class="codebox no-name no-copy"><pre>let x = 5; let y = 6; let z = x + y;</pre></div>
+  <h3>ช่องว่าง (White Space)</h3>
+  <p>JavaScript <b>ไม่สนใจ</b>จำนวนช่องว่างและการขึ้นบรรทัดใหม่ เราจึงควรเว้นวรรคและย่อหน้าให้โค้ด<b>อ่านง่ายสำหรับมนุษย์</b> เช่น เว้นวรรครอบเครื่องหมาย <code>=</code> และ <code>+</code></p>
+  <h3>คอมเมนต์ (Comments)</h3>
+  <p>ข้อความที่โปรแกรม "มองข้าม" ใช้จดโน้ตอธิบายโค้ดให้ตัวเองและเพื่อนร่วมทีม</p>
+  <div class="codebox no-name no-copy"><pre>// คอมเมนต์บรรทัดเดียว ใช้ // นำหน้า
+
+/* คอมเมนต์หลายบรรทัด
+   ครอบด้วยเครื่องหมายเปิด-ปิดแบบนี้
+   เขียนยาวกี่บรรทัดก็ได้ */</pre></div>
+</section>
+
+<section id="s6">
+  <h2>6. บล็อกโค้ด (Code Blocks)</h2>
+  <p>เมื่อต้องการให้หลาย ๆ คำสั่ง <b>ทำงานเป็นชุดเดียวกัน</b> เราจะครอบมันด้วยวงเล็บปีกกา <code>{ ... }</code> เรียกว่า "บล็อกโค้ด" เจอได้ใน 3 ที่หลัก ๆ คือ ฟังก์ชัน เงื่อนไข และลูป</p>
+  <h3>EX1: บล็อกโค้ดกับฟังก์ชัน</h3>
+  <div class="codebox no-name"><pre>// กำหนดฟังก์ชันชื่อ greet
+function greet(name) {
+  // คำสั่งภายในบล็อกนี้จะถูกดำเนินการร่วมกัน
+  console.log("Hello, " + name + "!");
+  console.log("Welcome to JavaScript programming.");
+}
+
+// เรียกใช้ฟังก์ชันพร้อมส่งค่าพารามิเตอร์
+greet("Alice");</pre></div>
+  <div class="output">Hello, Alice!
+Welcome to JavaScript programming.</div>
+  <p>จากตัวอย่าง: ฟังก์ชัน <code>greet</code> ถูกกำหนดพร้อมพารามิเตอร์ <code>name</code> ภายในมีบล็อกโค้ดที่รวมคำสั่ง <code>console.log</code> สองคำสั่งไว้ด้วยกัน ทั้งสองคำสั่งจะทำงานเรียงตามลำดับทุกครั้งที่ฟังก์ชันถูกเรียกใช้</p>
+  <h3>EX2: บล็อกโค้ดกับคำสั่งเงื่อนไข</h3>
+  <div class="codebox no-name"><pre>let age = 18;
+
+if (age >= 18) {
+  // บล็อกโค้ดสำหรับคำสั่ง if (ทำเมื่อเงื่อนไขเป็นจริง)
+  console.log("You are an adult.");
+} else {
+  // บล็อกโค้ดสำหรับคำสั่ง else (ทำเมื่อเงื่อนไขเป็นเท็จ)
+  console.log("You are a minor.");
+}</pre></div>
+  <div class="output">You are an adult.</div>
+  <h3>EX3: บล็อกโค้ดกับคำสั่ง Loop</h3>
+  <div class="codebox no-name"><pre>for (let i = 0; i &lt; 5; i++) {
+  // บล็อกโค้ดสำหรับลูป for (ทำซ้ำ 5 รอบ: i = 0,1,2,3,4)
+  console.log("Iteration " + i);
+}</pre></div>
+  <div class="output">Iteration 0
+Iteration 1
+Iteration 2
+Iteration 3
+Iteration 4</div>
+</section>
+
+<section id="s7">
+  <h2>7. ตัวแปร: var, let, const</h2>
+  <div class="analogy"><b>เปรียบเทียบง่าย ๆ:</b> ตัวแปรคือ "กล่องติดป้ายชื่อ" ที่เอาไว้เก็บของ (ข้อมูล) <code>let</code> คือกล่องที่เปลี่ยนของข้างในได้, <code>const</code> คือกล่องที่ปิดผนึกแล้วเปลี่ยนของไม่ได้</div>
+  <p>ตัวแปรใน JavaScript ประกาศได้ 4 วิธี</p>
+  <h3>7.1 ประกาศโดยอัตโนมัติ (Automatically) ⚠️ ไม่แนะนำ</h3>
+  <p>แค่กำหนดค่าให้ชื่อที่ยังไม่เคยประกาศ JavaScript จะสร้างตัวแปรให้เอง แต่<b>ไม่ควรทำ</b> เพราะตัวแปรจะกลายเป็น global ทั้งหมด ทำให้เกิดปัญหาจัดการตัวแปรได้ง่าย</p>
+  <div class="codebox no-name"><pre>x = 5;  // ตัวแปรถูกประกาศโดยอัตโนมัติ (ไม่แนะนำ)
+console.log(x);  // Output: 5</pre></div>
+  <h3>7.2 ประกาศด้วย var วิธีดั้งเดิม</h3>
+  <p><code>var</code> เป็นวิธีดั้งเดิม (ก่อนปี 2015) ตัวแปรที่ได้จะเข้าถึงได้ทั่วทั้งฟังก์ชันที่มันถูกประกาศ (function scope) ปัจจุบันเจอในโค้ดเก่า ๆ เป็นหลัก</p>
+  <div class="codebox no-name"><pre>var x = 5;
+console.log(x);  // Output: 5</pre></div>
+  <h3>7.3 ประกาศด้วย let วิธีที่แนะนำ</h3>
+  <p><code>let</code> เริ่มใช้ใน ES6 (ECMAScript 2015) เป็นวิธีที่แนะนำสำหรับตัวแปรที่<b>ค่าเปลี่ยนได้</b> เพราะมีขอบเขต (scope) จำกัดอยู่ภายในบล็อก <code>{ }</code> ที่มันถูกประกาศ ทำให้ควบคุมง่าย ปลอดภัยกว่า</p>
+  <div class="codebox no-name"><pre>let x = 5;
+console.log(x);  // Output: 5
+
+x = 10;          // เปลี่ยนค่าได้
+console.log(x);  // Output: 10</pre></div>
+  <h3>7.4 ประกาศด้วย const ค่าคงที่</h3>
+  <p><code>const</code> มาพร้อม ES6 เช่นกัน ใช้ประกาศค่าที่<b>เปลี่ยนไม่ได้</b>หลังกำหนดค่าแล้ว และมีขอบเขตแบบบล็อกเหมือน <code>let</code></p>
+  <div class="codebox no-name"><pre>const w = 20;
+console.log(w);  // Output: 20
+
+// การพยายามเปลี่ยนค่าของตัวแปรที่ประกาศด้วย const จะทำให้เกิดข้อผิดพลาด
+w = 25;  // ❌ Error: Assignment to constant variable.</pre></div>
+  <h3>ความแตกต่างของ scope ที่ต้องเห็นภาพ</h3>
+  <div class="codebox no-name"><pre>{
+  var a = "var มองเห็นนอกบล็อก";
+  let b = "let มองเห็นแค่ในบล็อก";
+}
+console.log(a);  // ✅ var มองเห็นนอกบล็อก
+console.log(b);  // ❌ ReferenceError: b is not defined</pre></div>
+  <table>
+    <tr><th></th><th>var</th><th>let</th><th>const</th></tr>
+    <tr><td><b>ขอบเขต (scope)</b></td><td>ทั้งฟังก์ชัน</td><td>เฉพาะบล็อก { }</td><td>เฉพาะบล็อก { }</td></tr>
+    <tr><td><b>เปลี่ยนค่าได้</b></td><td>✅</td><td>✅</td><td>❌</td></tr>
+    <tr><td><b>ประกาศชื่อซ้ำได้</b></td><td>✅ (อันตราย)</td><td>❌</td><td>❌</td></tr>
+    <tr><td><b>ควรใช้เมื่อ</b></td><td>ไม่แนะนำแล้ว</td><td>ค่าที่ต้องเปลี่ยน</td><td>ค่าคงที่ (ใช้เป็นค่าเริ่มต้น)</td></tr>
+  </table>
+  <div class="tip"><b>หลักจำง่าย:</b> เริ่มจาก <code>const</code> ก่อนเสมอ → ถ้าจำเป็นต้องเปลี่ยนค่า ค่อยเปลี่ยนเป็น <code>let</code> → ส่วน <code>var</code> เก็บไว้อ่านโค้ดเก่าให้เข้าใจก็พอ</div>
+  <h3>7.5 เครื่องหมายดอลลาร์ ($) ในชื่อตัวแปร</h3>
+  <p>JavaScript ถือว่าเครื่องหมาย <code>$</code> เป็น "ตัวอักษร" ตัวหนึ่ง การตั้งชื่อตัวแปรที่มี <code>$</code> จึงถูกต้องและใช้งานได้</p>
+  <div class="codebox no-name"><pre>let $ = "dollar sign";
+let $name = "John Doe";
+let price$ = 100;
+let total$Amount = 200;
+
+console.log($);            // Output: dollar sign
+console.log($name);        // Output: John Doe
+console.log(price$);       // Output: 100
+console.log(total$Amount); // Output: 200</pre></div>
+  <p>ที่เจอบ่อยคือไลบรารี <b>jQuery</b> ที่ใช้ <code>$</code> เป็นตัวหลักในการเลือกและจัดการองค์ประกอบ DOM</p>
+  <div class="codebox no-name no-copy"><pre>$(document).ready(function() {
+  $("button").click(function() {
+    $("p").text("Hello, World!");
+  });
+});</pre></div>
+  <p>และใน <b>Template Literals</b> ของ ES6 ที่ใช้ <code>${ }</code> แทรกค่าตัวแปรลงในข้อความ (จะเรียนละเอียดในหัวข้อที่ 12)</p>
+  <div class="codebox no-name"><pre>let firstName = "John";
+let lastName = "Doe";
+let fullName = `${firstName} ${lastName}`;
+console.log(fullName);  // Output: John Doe</pre></div>
+</section>
+
+<section id="s8">
+  <h2>8. ชนิดข้อมูล (Data Types)</h2>
+  <p>ข้อมูลใน JavaScript มี 8 ชนิด 7 ชนิดแรกเป็นค่าเดี่ยว (primitive) ส่วน <b>Object</b> เก็บข้อมูลหลายค่ารวมกันได้</p>
+  <table>
+    <tr><th>ชนิด</th><th>คืออะไร</th><th>ตัวอย่าง</th></tr>
+    <tr><td><b>String</b></td><td>ข้อความ (ครอบด้วย " ", ' ' หรือ ` `)</td><td><code>"Hello"</code>, <code>'สวัสดี'</code></td></tr>
+    <tr><td><b>Number</b></td><td>ตัวเลข (จำนวนเต็มและทศนิยมใช้ชนิดเดียวกัน)</td><td><code>42</code>, <code>3.14</code></td></tr>
+    <tr><td><b>BigInt</b></td><td>จำนวนเต็มขนาดใหญ่มาก ๆ (ลงท้ายด้วย n)</td><td><code>123456789012345678901234567890n</code></td></tr>
+    <tr><td><b>Boolean</b></td><td>ค่าจริง/เท็จ ใช้กับเงื่อนไข</td><td><code>true</code>, <code>false</code></td></tr>
+    <tr><td><b>Undefined</b></td><td>ประกาศตัวแปรแล้ว แต่ยังไม่ได้ใส่ค่า</td><td><code>let a;</code></td></tr>
+    <tr><td><b>Null</b></td><td>ตั้งใจบอกว่า "ว่างเปล่า ไม่มีค่า"</td><td><code>let b = null;</code></td></tr>
+    <tr><td><b>Symbol</b></td><td>ค่าที่ไม่ซ้ำกับใคร ใช้เป็น key พิเศษ</td><td><code>Symbol("id")</code></td></tr>
+    <tr><td><b>Object</b></td><td>เก็บหลายค่าเป็นคู่ คีย์–ค่า</td><td><code>{name: "John", age: 30}</code></td></tr>
+  </table>
+  <p>ตรวจสอบชนิดข้อมูลด้วยคำสั่ง <code>typeof</code></p>
+  <div class="codebox no-name"><pre>console.log(typeof "Hello");  // string
+console.log(typeof 42);       // number
+console.log(typeof true);     // boolean
+console.log(typeof undefined) // undefined
+console.log(typeof {a: 1});   // object</pre></div>
+  <h3>ชนิดข้อมูล Object และ Built-in Objects</h3>
+  <p>ชนิดข้อมูล Object ประกอบด้วยทั้งอ็อบเจ็กต์ที่มีอยู่ในตัว (built-in objects) และอ็อบเจ็กต์ที่ผู้ใช้กำหนดเอง (user-defined objects) มาดู built-in ที่ใช้บ่อยพร้อมตัวอย่าง</p>
+  <h4>Object เก็บข้อมูลเป็นคู่ คีย์:ค่า</h4>
+  <div class="codebox no-name"><pre>let person = {
+  firstName: "John",
+  lastName: "Doe",
+  age: 30
+};
+console.log(person.firstName);  // Output: John</pre></div>
+  <h4>Array เก็บข้อมูลเรียงเป็นลำดับ (นับจากช่อง 0)</h4>
+  <div class="codebox no-name"><pre>let fruits = ["Apple", "Banana", "Cherry"];
+console.log(fruits[1]);  // Output: Banana</pre></div>
+  <h4>Date วันที่และเวลา</h4>
+  <div class="codebox no-name"><pre>let date = new Date();
+console.log(date);  // Output: วันที่-เวลาปัจจุบัน</pre></div>
+  <h4>Map คู่คีย์:ค่า ที่คีย์เป็นอะไรก็ได้</h4>
+  <div class="codebox no-name"><pre>let map = new Map();
+map.set('name', 'John');
+map.set('age', 30);
+console.log(map.get('name'));  // Output: John</pre></div>
+  <h4>Set เก็บค่าแบบไม่ซ้ำกัน</h4>
+  <div class="codebox no-name"><pre>let set = new Set();
+set.add(1);
+set.add(2);
+set.add(2);  // ค่าซ้ำจะถูกมองข้าม
+console.log(set.size);  // Output: 2</pre></div>
+  <h4>Typed Arrays อาร์เรย์ตัวเลขแบบกำหนดชนิดชัดเจน</h4>
+  <div class="codebox no-name"><pre>let int8 = new Int8Array(2);
+int8[0] = 42;
+int8[1] = 84;
+console.log(int8[0]);  // Output: 42
+
+let float32 = new Float32Array(2);
+float32[0] = 42.5;
+float32[1] = 84.5;
+console.log(float32[0]);  // Output: 42.5</pre></div>
+  <h4>Promise ตัวแทน "ค่าที่จะได้ในอนาคต"</h4>
+  <p>ใช้กับงานที่ต้องรอ เช่น การโหลดข้อมูลจากเซิร์ฟเวอร์ (จะได้ใช้จริงจังสัปดาห์ที่ 6 เรื่อง Fetch)</p>
+  <div class="codebox no-name"><pre>let promise = new Promise(function(resolve, reject) {
+  resolve("Success!");
+});
+promise.then(function(value) {
+  console.log(value);  // Output: Success!
+});</pre></div>
+</section>
+
+<section id="s9">
+  <h2>9. ตัวดำเนินการ (Operators)</h2>
+  <p>เครื่องหมายที่ใช้ "กระทำ" กับข้อมูล แบ่งเป็น 4 กลุ่มที่ใช้บ่อย</p>
+  <h3>9.1 คณิตศาสตร์ (Arithmetic)</h3>
+  <div class="codebox no-name"><pre>let a = 10, b = 3;
+console.log(a + b);   // 13  บวก
+console.log(a - b);   // 7   ลบ
+console.log(a * b);   // 30  คูณ
+console.log(a / b);   // 3.3333...  หาร
+console.log(a % b);   // 1   เศษจากการหาร (modulus)
+console.log(a ** b);  // 1000  ยกกำลัง (10^3)
+
+let c = 5;
+c++;  // เพิ่มค่า 1 (เท่ากับ c = c + 1)
+console.log(c);  // 6
+c--;  // ลดค่า 1
+console.log(c);  // 5</pre></div>
+  <h3>9.2 กำหนดค่า (Assignment)</h3>
+  <div class="codebox no-name"><pre>let x = 10;
+x += 5;  // เท่ากับ x = x + 5  → 15
+x -= 3;  // เท่ากับ x = x - 3  → 12
+x *= 2;  // เท่ากับ x = x * 2  → 24
+x /= 4;  // เท่ากับ x = x / 4  → 6
+console.log(x);  // 6</pre></div>
+  <h3>9.3 เปรียบเทียบ (Comparison) ได้ผลเป็น true/false</h3>
+  <div class="codebox no-name"><pre>console.log(5 == "5");   // true   เท่ากัน (แปลงชนิดให้ก่อนเทียบ)
+console.log(5 === "5");  // false  เท่ากันทั้งค่าและชนิด ← แนะนำให้ใช้ตัวนี้
+console.log(5 != 3);     // true   ไม่เท่ากัน
+console.log(5 !== "5");  // true   ไม่เท่ากัน (เทียบชนิดด้วย)
+console.log(5 &gt; 3);      // true   มากกว่า
+console.log(5 &lt;= 5);     // true   น้อยกว่าหรือเท่ากับ</pre></div>
+  <div class="warn"><b>ข้อควรจำ:</b> ใช้ <code>===</code> และ <code>!==</code> เป็นหลักเสมอ เพราะ <code>==</code> จะแอบแปลงชนิดข้อมูลให้ก่อนเทียบ ซึ่งทำให้เกิดบั๊กที่หายาก เช่น <code>0 == ""</code> ได้ <code>true</code>!</div>
+  <h3>9.4 ตรรกะ (Logical)</h3>
+  <div class="codebox no-name"><pre>let age = 20, hasTicket = true;
+
+console.log(age &gt;= 18 &amp;&amp; hasTicket);  // true   AND: ต้องจริงทั้งคู่
+console.log(age &lt; 18 || hasTicket);   // true   OR: จริงอย่างน้อยหนึ่ง
+console.log(!hasTicket);              // false  NOT: กลับค่า</pre></div>
+</section>
+
+<section id="s10">
+  <h2>10. ฟังก์ชัน (Functions)</h2>
+  <div class="analogy"><b>เปรียบเทียบง่าย ๆ:</b> ฟังก์ชันคือ "เครื่องทำกาแฟ" เราใส่วัตถุดิบเข้าไป (พารามิเตอร์) เครื่องทำงานตามสูตรข้างใน (บล็อกโค้ด) แล้วส่งกาแฟออกมา (return) สร้างเครื่องครั้งเดียว กดใช้ได้ไม่จำกัด</div>
+  <p>ฟังก์ชันคือบล็อกของโค้ดที่ออกแบบมาเพื่อทำงานเฉพาะเจาะจง และจะทำงานก็ต่อเมื่อมี "บางอย่าง" เรียกใช้งานมัน (invoke หรือ call)</p>
+  <h3>10.1 การประกาศและเรียกใช้ฟังก์ชัน</h3>
+  <div class="codebox no-name"><pre>// การประกาศฟังก์ชัน
+function myFunction() {
+  // โค้ดที่จะทำงานเมื่อฟังก์ชันถูกเรียก
+  console.log("Hello, World!");
+}
+
+// การเรียกใช้ฟังก์ชัน: เขียนชื่อฟังก์ชันตามด้วยวงเล็บ ()
+myFunction();  // Output: Hello, World!</pre></div>
+  <h3>10.2 ฟังก์ชันที่มีพารามิเตอร์</h3>
+  <p>ฟังก์ชันสามารถรับค่า (พารามิเตอร์) ที่ถูกส่งเข้ามาเพื่อใช้ในการทำงานได้</p>
+  <div class="codebox no-name"><pre>// name คือ "พารามิเตอร์" (ช่องรับค่า)
+function greet(name) {
+  console.log("Hello, " + name + "!");
+}
+
+// "Alice" คือ "อาร์กิวเมนต์" (ค่าจริงที่ส่งเข้าไป)
+greet("Alice");  // Output: Hello, Alice!
+greet("Bob");    // Output: Hello, Bob!</pre></div>
+  <h3>10.3 ฟังก์ชันที่มีการส่งค่ากลับ (return)</h3>
+  <div class="codebox no-name"><pre>function add(a, b) {
+  return a + b;  // ส่งผลลัพธ์กลับไปให้ผู้เรียก แล้วจบฟังก์ชันทันที
+}
+
+let result = add(5, 3);
+console.log(result);  // Output: 8</pre></div>
+  <div class="tip"><b>ข้อสังเกต:</b> <code>console.log</code> แค่ "แสดงผลบนจอ" แต่ <code>return</code> คือ "ส่งค่ากลับไปให้เอาไปใช้ต่อ" ได้ เช่น เก็บใส่ตัวแปร หรือส่งต่อให้ฟังก์ชันอื่น</div>
+  <h3>10.4 ค่าเริ่มต้นของพารามิเตอร์ (Default Parameters ES6)</h3>
+  <div class="codebox no-name"><pre>function greet(name = "Guest") {
+  console.log(`Hello, ${name}!`);
+}
+
+greet("Alice");  // Output: Hello, Alice!
+greet();         // Output: Hello, Guest!  (ไม่ส่งค่า → ใช้ค่าเริ่มต้น)</pre></div>
+  <h3>10.5 ฟังก์ชันไม่มีชื่อ (Anonymous Function)</h3>
+  <p>ฟังก์ชันในตัวเป็นฟังก์ชันที่ไม่มีชื่อ มักถูกใช้เป็น "callback" คือส่งฟังก์ชันเข้าไปให้ฟังก์ชันอื่นเรียกใช้ต่อ</p>
+  <div class="codebox no-name"><pre>let numbers = [1, 2, 3, 4, 5];
+
+// ส่งฟังก์ชันไม่มีชื่อเข้าไปใน .map() เพื่อแปลงค่าทุกตัว
+let squaredNumbers = numbers.map(function(num) {
+  return num * num;
+});
+
+console.log(squaredNumbers);  // Output: [1, 4, 9, 16, 25]</pre></div>
+  <h3>10.6 Arrow Function รูปแบบย่อของฟังก์ชันในตัว</h3>
+  <div class="codebox no-name"><pre>let numbers = [1, 2, 3, 4, 5];
+
+let squaredNumbers = numbers.map(num =&gt; num * num);
+
+console.log(squaredNumbers);  // Output: [1, 4, 9, 16, 25]</pre></div>
+  <p>สั้นลงมาก! รายละเอียดเต็ม ๆ ของ Arrow Function อยู่ในหัวข้อที่ 13</p>
+  <h3>สรุปหัวข้อฟังก์ชัน</h3>
+  <ul>
+    <li><b>ฟังก์ชัน</b>: บล็อกโค้ดที่ออกแบบมาเพื่อทำงานเฉพาะเจาะจง จะทำงานเมื่อถูกเรียกใช้</li>
+    <li><b>พารามิเตอร์และการส่งค่ากลับ</b>: ช่วยให้ฟังก์ชันยืดหยุ่นและนำไปใช้ได้หลายกรณี</li>
+    <li><b>ฟังก์ชันในตัวและ Arrow Function</b>: ช่วยให้โค้ดสั้นลงและอ่านง่ายขึ้น</li>
+  </ul>
+</section>
+
+<section id="s11">
+  <h2>11. ออบเจ็กต์ (Objects)</h2>
+  <div class="analogy"><b>เปรียบเทียบง่าย ๆ:</b> object คือ "บัตรประจำตัว" หนึ่งใบ บนบัตรมีหลายช่อง (ชื่อ, อายุ, อาชีพ) แต่ละช่องคือคู่ <b>คีย์: ค่า</b> รวมกันอธิบาย "ของสิ่งเดียว"</div>
+  <p>Object เป็นตัวแปรชนิดหนึ่งที่เก็บค่าหลายค่าได้พร้อมกัน โดยแต่ละค่าถูกเก็บในรูปแบบของคู่คีย์–ค่า (key-value pairs)</p>
+  <h3>11.1 การสร้าง Object ด้วยเครื่องหมายปีกกา { }</h3>
+  <div class="codebox no-name"><pre>// การสร้าง object โดยใช้เครื่องหมายปีกกา
+let person = {
+  firstName: "John",
+  lastName: "Doe",
+  age: 30,
+  occupation: "Developer"
+};
+
+// การเข้าถึงค่าของ object ทำได้ 2 แบบ
+console.log(person.firstName);     // Output: John   (จุด)
+console.log(person["lastName"]);   // Output: Doe    (วงเล็บเหลี่ยม)</pre></div>
+  <h3>11.2 Properties และ Methods</h3>
+  <p><b>Properties</b> คือค่าหรือข้อมูลที่เก็บอยู่ใน object ส่วน <b>Methods</b> คือฟังก์ชันที่เป็นสมาชิกของ object</p>
+  <div class="codebox no-name"><pre>let car = {
+  brand: "Toyota",              // ← property
+  model: "Corolla",             // ← property
+  year: 2020,                   // ← property
+  getCarInfo: function() {      // ← method
+    return this.brand + " " + this.model + " (" + this.year + ")";
+  }
+};
+
+// การเข้าถึง properties
+console.log(car.brand);      // Output: Toyota
+console.log(car["model"]);   // Output: Corolla
+
+// การเรียกใช้ method
+console.log(car.getCarInfo());  // Output: Toyota Corolla (2020)</pre></div>
+  <div class="tip"><b><code>this</code> คืออะไร?</b> ในที่นี้ <code>this</code> หมายถึง "object ตัวที่ method นี้อาศัยอยู่" <code>this.brand</code> จึงเท่ากับ <code>car.brand</code> นั่นเอง</div>
+  <h3>11.3 การเพิ่มและการลบ Properties</h3>
+  <div class="codebox no-name"><pre>// ⚠ ต่อจากตัวอย่าง car ด้านบน วางต่อท้ายโค้ดเดิม ไม่ต้องลบ
+
+// การเพิ่ม property ใหม่ กำหนดค่าให้ได้เลย
+car.color = "red";
+console.log(car.color);  // Output: red
+
+// การลบ property ใช้คำสั่ง delete
+delete car.year;
+console.log(car.year);   // Output: undefined</pre></div>
+  <h3>11.4 Object Constructor พิมพ์เขียวสำหรับสร้าง object หลายตัว</h3>
+  <p>เมื่อต้องการ object ที่มี properties และ methods เหมือนกันหลาย ๆ อัน การใช้ Object Constructor จะสะดวกกว่าเขียนปีกกาทีละอัน</p>
+  <div class="codebox no-name"><pre>function Person(firstName, lastName, age, occupation) {
+  this.firstName = firstName;
+  this.lastName = lastName;
+  this.age = age;
+  this.occupation = occupation;
+  this.getFullName = function() {
+    return this.firstName + " " + this.lastName;
+  };
+}
+
+// ใช้คำว่า new เพื่อสร้าง object ใหม่จากพิมพ์เขียว
+let person1 = new Person("John", "Doe", 30, "Developer");
+let person2 = new Person("Jane", "Smith", 25, "Designer");
+
+console.log(person1.getFullName());  // Output: John Doe
+console.log(person2.getFullName());  // Output: Jane Smith</pre></div>
+  <h3>11.5 Object.create() สร้าง object ใหม่จาก object ที่มีอยู่</h3>
+  <div class="codebox no-name"><pre>let animal = {
+  type: "Mammal",
+  displayType: function() {
+    console.log(this.type);
+  }
+};
+
+let dog = Object.create(animal);  // dog สืบทอดทุกอย่างจาก animal
+dog.type = "Dog";
+dog.displayType();  // Output: Dog</pre></div>
+  <h3>สรุปหัวข้อ Objects</h3>
+  <ul>
+    <li><b>Objects</b>: ตัวแปรที่เก็บหลายค่าในรูปแบบคู่คีย์–ค่า</li>
+    <li><b>Properties</b>: ข้อมูลที่เก็บอยู่ใน object / <b>Methods</b>: ฟังก์ชันที่เป็นสมาชิกของ object</li>
+    <li><b>การสร้าง object</b> ทำได้หลายวิธี: เครื่องหมายปีกกา { }, Object Constructor และ Object.create()</li>
+  </ul>
+  <div class="tip"><b>เชื่อมโยงกับ React:</b> ข้อมูลเกือบทั้งหมดใน React ไหลไปมาในรูป object และ array ของ object เช่น props ที่จะเรียนสัปดาห์ที่ 4 เข้าใจ object วันนี้ = อ่านโค้ด React ออกทันที</div>
+</section>
+
+<section id="s12">
+  <span class="part-label">PART C · Modern JavaScript (ES6+)</span>
+  <h2>12. Template Literals ต่อข้อความแบบสบายตา</h2>
+  <p>ปี 2015 JavaScript อัปเดตครั้งใหญ่ชื่อ <b>ES6 (ECMAScript 2015)</b> เพิ่มความสามารถที่ทำให้เขียนโค้ดสั้นลง อ่านง่ายขึ้น และเป็นรากฐานของ React ทั้งหมด เริ่มจากตัวที่ใช้บ่อยที่สุด</p>
+  <p>เดิมทีเราต่อข้อความกับตัวแปรด้วยเครื่องหมาย <code>+</code> ซึ่งยาวและพลาดง่าย</p>
+  <div class="codebox no-name"><pre>// แบบเก่า: ต่อสตริงด้วย +
+let name = "ปลายฟ้า";
+let score = 85;
+let message = "สวัสดีคุณ " + name + " คุณได้ " + score + " คะแนน";
+console.log(message);</pre></div>
+  <p>ES6 ให้เราครอบข้อความด้วย <b>backtick ( ` )</b> แล้วแทรกตัวแปรด้วย <code>${ }</code> ได้เลย</p>
+  <div class="codebox no-name"><pre>// แบบใหม่: template literal (สังเกตใช้ ` ไม่ใช่ ' หรือ ")
+let name = "ปลายฟ้า";
+let score = 85;
+let message = `สวัสดีคุณ ${name} คุณได้ ${score} คะแนน`;
+console.log(message);  // Output: สวัสดีคุณ ปลายฟ้า คุณได้ 85 คะแนน
+
+// ใส่นิพจน์คำนวณข้างในได้ด้วย
+console.log(`ปีหน้าคะแนนจะเป็น ${score + 10}`);  // Output: ปีหน้าคะแนนจะเป็น 95</pre></div>
+  <h3>ขึ้นบรรทัดใหม่ได้ในตัว (Multi-line String)</h3>
+  <div class="codebox no-name"><pre>let html = `
+  &lt;div class="card"&gt;
+    &lt;h2&gt;หัวข้อ&lt;/h2&gt;
+    &lt;p&gt;เนื้อหา&lt;/p&gt;
+  &lt;/div&gt;
+`;
+console.log(html);  // ได้ข้อความหลายบรรทัดตามที่เขียนเลย</pre></div>
+  <div class="tip"><b>ปุ่ม backtick อยู่ไหน?</b> บนคีย์บอร์ดอยู่ใต้ปุ่ม Esc (ปุ่มเดียวกับ ~) ถ้าใช้แป้นพิมพ์ภาษาไทยอยู่ต้องสลับเป็นภาษาอังกฤษก่อนพิมพ์</div>
+</section>
+
+<section id="s13">
+  <h2>13. Arrow Functions เชิงลึก</h2>
+  <p>Arrow Function คือวิธีเขียนฟังก์ชันแบบย่อของ ES6 ใช้เครื่องหมาย <code>=&gt;</code> (ลูกศร) แทนคำว่า <code>function</code></p>
+  <h3>13.1 แปลงร่างทีละขั้น</h3>
+  <div class="codebox no-name"><pre>// ขั้นที่ 0: ฟังก์ชันแบบเดิม
+function add(a, b) {
+  return a + b;
+}
+
+// ขั้นที่ 1: เขียนเป็น arrow function
+const add1 = (a, b) =&gt; {
+  return a + b;
+};
+
+// ขั้นที่ 2: ถ้าในบล็อกมีแค่ return บรรทัดเดียว
+// ตัด { } และคำว่า return ทิ้งได้เลย
+const add2 = (a, b) =&gt; a + b;
+
+// ขั้นที่ 3: ถ้ามีพารามิเตอร์ตัวเดียว ตัดวงเล็บได้อีก
+const double = x =&gt; x * 2;
+
+console.log(add2(5, 3));   // Output: 8
+console.log(double(10));   // Output: 20</pre></div>
+  <table>
+    <tr><th>สถานการณ์</th><th>รูปแบบ</th></tr>
+    <tr><td>ไม่มีพารามิเตอร์</td><td><code>() =&gt; console.log("hi")</code></td></tr>
+    <tr><td>พารามิเตอร์ 1 ตัว</td><td><code>x =&gt; x * 2</code></td></tr>
+    <tr><td>หลายพารามิเตอร์</td><td><code>(a, b) =&gt; a + b</code></td></tr>
+    <tr><td>โค้ดหลายบรรทัด</td><td><code>(a, b) =&gt; { ...; return ผลลัพธ์; }</code></td></tr>
+    <tr><td>ส่งกลับ object ตรง ๆ</td><td><code>() =&gt; ({name: "John"})</code> (ต้องครอบวงเล็บ)</td></tr>
+  </table>
+  <h3>13.2 จุดต่างสำคัญ: arrow function ไม่มี this ของตัวเอง</h3>
+  <p>ฟังก์ชันแบบเดิมจะมี <code>this</code> เปลี่ยนไปตามคนที่เรียกมัน แต่ arrow function จะ "ยืม" <code>this</code> จากบริเวณที่มันถูกเขียน ทำให้พฤติกรรมคาดเดาง่ายกว่า นี่คือเหตุผลที่โค้ดยุคใหม่นิยม arrow function ใน callback</p>
+  <div class="codebox no-name no-copy"><pre>const counter = {
+  count: 0,
+  startOld: function() {
+    setInterval(function() {
+      this.count++;          // ❌ this ไม่ใช่ counter! (เป็นของ setInterval)
+      console.log(this.count);  // NaN
+    }, 1000);
+  },
+  startNew: function() {
+    setInterval(() =&gt; {
+      this.count++;          // ✅ arrow ยืม this จาก startNew → คือ counter
+      console.log(this.count);  // 1, 2, 3, ...
+    }, 1000);
+  }
+};</pre></div>
+  <div class="warn"><b>ข้อจำกัด:</b> arrow function ไม่เหมาะใช้เป็น method ของ object (เพราะไม่มี this ของตัวเอง) และใช้เป็น constructor (<code>new</code>) ไม่ได้</div>
+</section>
+
+<section id="s14">
+  <h2>14. Destructuring แกะกล่องข้อมูล</h2>
+  <div class="analogy"><b>เปรียบเทียบง่าย ๆ:</b> destructuring คือการ "แกะกล่องพัสดุ" แทนที่จะหยิบของออกจากกล่องทีละชิ้น เราเทกล่องแล้วแยกของเข้าชั้นวางที่ตั้งชื่อไว้ในคำสั่งเดียว</div>
+  <h3>14.1 แกะ Array</h3>
+  <div class="codebox no-name"><pre>const fruits = ["Apple", "Banana", "Cherry"];
+
+// แบบเก่า
+let first = fruits[0];
+let second = fruits[1];
+
+// แบบใหม่: destructuring ตำแหน่งต้องตรงกัน
+const [a, b, c] = fruits;
+console.log(a);  // Output: Apple
+console.log(b);  // Output: Banana
+
+// ข้ามตัวที่ไม่เอาด้วยเครื่องหมาย ,
+const [x, , z] = fruits;
+console.log(z);  // Output: Cherry
+
+// เทคนิคสลับค่าตัวแปรในบรรทัดเดียว
+let m = 1, n = 2;
+[m, n] = [n, m];
+console.log(m, n);  // Output: 2 1</pre></div>
+  <h3>14.2 แกะ Object ชื่อตัวแปรต้องตรงกับชื่อคีย์</h3>
+  <div class="codebox no-name"><pre>const person = {
+  firstName: "John",
+  lastName: "Doe",
+  age: 30,
+  city: "Bangkok"
+};
+
+// แบบเก่า
+// let firstName = person.firstName;
+
+// แบบใหม่: หยิบเฉพาะคีย์ที่ต้องการ
+const { firstName, age } = person;
+console.log(firstName);  // Output: John
+console.log(age);        // Output: 30
+
+// เปลี่ยนชื่อตัวแปรตอนแกะ (คีย์: ชื่อใหม่)
+const { city: hometown } = person;
+console.log(hometown);   // Output: Bangkok
+
+// ใส่ค่าเริ่มต้นกันกรณีไม่มีคีย์นั้น
+const { salary = 0 } = person;
+console.log(salary);     // Output: 0</pre></div>
+  <h3>14.3 แกะซ้อนชั้น (Nested) และแกะในพารามิเตอร์</h3>
+  <div class="codebox no-name"><pre>const student = {
+  name: "Mali",
+  scores: { math: 80, english: 92 }
+};
+
+// แกะซ้อนเข้าไปถึงชั้นใน
+const { scores: { math } } = student;
+console.log(math);  // Output: 80
+
+// แกะตั้งแต่หน้าประตูฟังก์ชัน เจอบ่อยมากใน React!
+function showStudent({ name, scores }) {
+  console.log(`${name} ได้คณิต ${scores.math} คะแนน`);
+}
+showStudent(student);  // Output: Mali ได้คณิต 80 คะแนน</pre></div>
+  <div class="tip"><b>เชื่อมโยงกับ React:</b> โค้ด React ตัวอย่างเช่น <code>function Profile({ name, age }) {...}</code> ก็คือ object destructuring ในพารามิเตอร์นั่นเอง เจอทุกไฟล์แน่นอน</div>
+</section>
+
+<section id="s15">
+  <h2>15. Spread และ Rest เครื่องหมายสามจุด (...)</h2>
+  <p>เครื่องหมายเดียวกัน <code>...</code> แต่ทำหน้าที่ตรงข้ามกันตามตำแหน่งที่ใช้: <b>Spread = เทของออก</b> / <b>Rest = กวาดของเก็บ</b></p>
+  <h3>15.1 Spread เทสมาชิกออกมาทีละตัว</h3>
+  <div class="codebox no-name"><pre>const arr1 = [1, 2, 3];
+const arr2 = [4, 5, 6];
+
+// รวม array
+const combined = [...arr1, ...arr2];
+console.log(combined);  // Output: [1, 2, 3, 4, 5, 6]
+
+// คัดลอก array (ได้กล่องใหม่จริง ๆ ไม่ใช่ชี้กล่องเดิม)
+const copy = [...arr1];
+copy.push(99);
+console.log(arr1);  // Output: [1, 2, 3]  ← ต้นฉบับไม่เปลี่ยน
+console.log(copy);  // Output: [1, 2, 3, 99]
+
+// ใช้กับ object ก็ได้: คัดลอกแล้วแก้บางคีย์
+const person = { name: "John", age: 30 };
+const updated = { ...person, age: 31 };
+console.log(updated);  // Output: { name: 'John', age: 31 }</pre></div>
+  <div class="tip"><b>เชื่อมโยงกับ React:</b> การอัปเดต state ใน React ห้ามแก้ object เดิมตรง ๆ ต้องสร้างใหม่เสมอ รูปแบบ <code>{...person, age: 31}</code> จึงเป็นท่าที่ใช้ทุกวัน</div>
+  <h3>15.2 Rest กวาดที่เหลือมาเก็บเป็น array</h3>
+  <div class="codebox no-name"><pre>// ใน destructuring: กวาดตัวที่เหลือ
+const [first, ...others] = [10, 20, 30, 40];
+console.log(first);   // Output: 10
+console.log(others);  // Output: [20, 30, 40]
+
+// ในพารามิเตอร์: รับอาร์กิวเมนต์กี่ตัวก็ได้
+function sum(...numbers) {
+  let total = 0;
+  for (let n of numbers) {
+    total += n;
+  }
+  return total;
+}
+console.log(sum(1, 2));        // Output: 3
+console.log(sum(1, 2, 3, 4));  // Output: 10</pre></div>
+</section>
+
+<section id="s16">
+  <h2>16. เมธอดจัดการ Array ยุคใหม่</h2>
+  <p>สามเมธอดนี้คือหัวใจของการเขียนเว็บยุคใหม่ ใช้แทนลูป for ในงานส่วนใหญ่ และเป็นท่าหลักในการแสดงรายการข้อมูลใน React</p>
+  <table>
+    <tr><th>เมธอด</th><th>ทำอะไร</th><th>ได้ผลลัพธ์</th></tr>
+    <tr><td><code>forEach</code></td><td>วนทำงานกับสมาชิกทุกตัว</td><td>ไม่คืนค่า</td></tr>
+    <tr><td><code>map</code></td><td>แปลงสมาชิกทุกตัว → ตัวใหม่</td><td>array ใหม่ ยาวเท่าเดิม</td></tr>
+    <tr><td><code>filter</code></td><td>คัดเฉพาะตัวที่ผ่านเงื่อนไข</td><td>array ใหม่ สั้นลง (หรือเท่าเดิม)</td></tr>
+    <tr><td><code>find</code></td><td>หาตัวแรกที่ตรงเงื่อนไข</td><td>สมาชิก 1 ตัว (หรือ undefined)</td></tr>
+    <tr><td><code>reduce</code></td><td>ยุบทั้ง array เหลือค่าเดียว</td><td>ค่าเดียว เช่น ผลรวม</td></tr>
+    <tr><td><code>some / every</code></td><td>มีบางตัว / ทุกตัว ตรงเงื่อนไขไหม</td><td>true / false</td></tr>
+  </table>
+  <div class="codebox no-name"><pre>const products = [
+  { name: "เมาส์",     price: 350,  inStock: true  },
+  { name: "คีย์บอร์ด",  price: 1200, inStock: true  },
+  { name: "จอมอนิเตอร์", price: 4500, inStock: false },
+  { name: "หูฟัง",     price: 890,  inStock: true  }
+];
+
+// forEach: วนแสดงผลทีละตัว
+products.forEach(p =&gt; console.log(p.name));
+
+// map: เอาเฉพาะชื่อสินค้าทุกตัว
+const names = products.map(p =&gt; p.name);
+console.log(names);
+// Output: ['เมาส์', 'คีย์บอร์ด', 'จอมอนิเตอร์', 'หูฟัง']
+
+// filter: เอาเฉพาะสินค้าที่มีของ
+const available = products.filter(p =&gt; p.inStock);
+console.log(available.length);  // Output: 3
+
+// find: หาสินค้าชิ้นแรกที่ราคาเกิน 1000
+const expensive = products.find(p =&gt; p.price &gt; 1000);
+console.log(expensive.name);    // Output: คีย์บอร์ด
+
+// reduce: รวมราคาทั้งหมด (0 คือค่าตั้งต้น)
+const total = products.reduce((sum, p) =&gt; sum + p.price, 0);
+console.log(total);             // Output: 6940
+
+// some / every
+console.log(products.some(p =&gt; p.price &gt; 4000));   // true มีอย่างน้อย 1 ตัว
+console.log(products.every(p =&gt; p.inStock));        // false ไม่ครบทุกตัว</pre></div>
+  <h3>ต่อท่า (Method Chaining)</h3>
+  <div class="codebox no-name"><pre>// ⚠ ใช้ products จากตัวอย่างด้านบน วางต่อท้ายโค้ดเดิม
+
+// โจทย์: ชื่อสินค้าที่มีของ และราคาต่ำกว่า 1000
+const result = products
+  .filter(p =&gt; p.inStock)
+  .filter(p =&gt; p.price &lt; 1000)
+  .map(p =&gt; p.name);
+
+console.log(result);  // Output: ['เมาส์', 'หูฟัง']</pre></div>
+</section>
+
+<section id="s17">
+  <h2>17. Classes พิมพ์เขียวยุคใหม่</h2>
+  <p>ES6 เพิ่มไวยากรณ์ <code>class</code> ให้เขียน "พิมพ์เขียว" ของ object ได้สวยงามกว่า Object Constructor (หัวข้อ 11.4) โดยความสามารถเบื้องหลังเหมือนกัน</p>
+  <div class="codebox no-name"><pre>class Person {
+  // constructor ทำงานอัตโนมัติตอนสร้าง object ใหม่
+  constructor(name, age) {
+    this.name = name;
+    this.age = age;
+  }
+
+  // method เขียนได้เลยไม่ต้องมีคำว่า function
+  greet() {
+    console.log(`สวัสดี เราชื่อ ${this.name} อายุ ${this.age} ปี`);
+  }
+}
+
+const p1 = new Person("เตชินท์", 20);
+const p2 = new Person("ใบบัว", 19);
+p1.greet();  // Output: สวัสดี เราชื่อ เตชินท์ อายุ 20 ปี
+p2.greet();  // Output: สวัสดี เราชื่อ ใบบัว อายุ 19 ปี</pre></div>
+  <h3>การสืบทอด (Inheritance) ด้วย extends</h3>
+  <div class="codebox no-name"><pre>// ⚠ ต่อจาก class Person ด้านบน วางต่อท้ายโค้ดเดิม
+class Student extends Person {
+  constructor(name, age, major) {
+    super(name, age);   // เรียก constructor ของ Person (แม่แบบ)
+    this.major = major;
+  }
+
+  study() {
+    console.log(`${this.name} กำลังเรียนสาขา ${this.major}`);
+  }
+}
+
+const s1 = new Student("ภูผา", 20, "เทคโนโลยีสารสนเทศ");
+s1.greet();  // ← ใช้ method ที่สืบทอดมาจาก Person ได้
+s1.study();  // Output: ภูผา กำลังเรียนสาขา เทคโนโลยีสารสนเทศ</pre></div>
+  <h3>Static method เรียกผ่านชื่อคลาสโดยตรง</h3>
+  <div class="codebox no-name"><pre>class MathHelper {
+  static double(x) {
+    return x * 2;
+  }
+}
+
+console.log(MathHelper.double(21));  // Output: 42
+// ไม่ต้อง new เรียกจากชื่อคลาสได้เลย</pre></div>
+</section>
+
+<section id="s18">
+  <h2>18. Modules แยกโค้ดเป็นไฟล์ (import / export)</h2>
+  <p>เมื่อโปรเจกต์โตขึ้น เราจะแยกโค้ดเป็นหลายไฟล์ แล้วให้แต่ละไฟล์ "ส่งออก" (export) ของที่อยากแบ่งปัน และ "นำเข้า" (import) ของจากไฟล์อื่นมาใช้ React ทั้งโปรเจกต์ทำงานแบบนี้</p>
+  <h3>18.1 Named Export ส่งออกหลายตัว เรียกตามชื่อ</h3>
+  <div class="filename">mathUtils.js</div>
+  <div class="codebox"><pre>export const PI = 3.14159;
+
+export function add(a, b) {
+  return a + b;
+}
+
+export function multiply(a, b) {
+  return a * b;
+}</pre></div>
+  <div class="filename">main.js</div>
+  <div class="codebox"><pre>// ชื่อในปีกกาต้องตรงกับชื่อที่ export
+import { add, PI } from './mathUtils.js';
+
+console.log(add(2, 3));  // Output: 5
+console.log(PI);         // Output: 3.14159</pre></div>
+  <h3>18.2 Default Export ส่งออกตัวหลักหนึ่งเดียวของไฟล์</h3>
+  <div class="filename">greet.js</div>
+  <div class="codebox"><pre>export default function greet(name) {
+  console.log(`Hello, ${name}!`);
+}</pre></div>
+  <div class="filename">main.js</div>
+  <div class="codebox"><pre>// default import ไม่ต้องใส่ปีกกา และตั้งชื่อใหม่ได้เลย
+import greet from './greet.js';
+
+greet("Alice");  // Output: Hello, Alice!</pre></div>
+  <h3>18.3 ใช้ module ในหน้าเว็บ</h3>
+  <p>ต้องเพิ่ม <code>type="module"</code> ในแท็ก script จึงจะ import/export ได้</p>
+  <div class="filename">index.html</div>
+  <div class="codebox no-copy"><pre>&lt;script type="module" src="main.js"&gt;&lt;/script&gt;</pre></div>
+  <div class="warn"><b>ข้อควรระวัง:</b> การรันไฟล์ที่มี import/export ต้องเปิดผ่านเว็บเซิร์ฟเวอร์ (เช่น Live Server) เปิดไฟล์ตรง ๆ แบบ file:// จะติด CORS error และถ้ารันด้วย Node ให้ตั้งนามสกุลไฟล์เป็น <code>.mjs</code> หรือกำหนด <code>"type": "module"</code> ใน package.json</div>
+</section>
+
+<section id="s19">
+  <h2>19. ของใหม่ที่เจอบ่อยใน React</h2>
+  <p>ปิดท้ายด้วยไวยากรณ์ยุคใหม่อีก 3 ตัวที่จะเจอบ่อยในโค้ดจริง</p>
+  <h3>19.1 Optional Chaining (?.) เข้าถึงข้อมูลซ้อนชั้นแบบไม่พัง</h3>
+  <div class="codebox no-name"><pre>const user = { name: "John", address: null };
+
+// แบบเก่า: พังทันทีถ้า address เป็น null
+// console.log(user.address.city);  // ❌ TypeError!
+
+// แบบใหม่: ถ้าข้างหน้าเป็น null/undefined จะได้ undefined เฉย ๆ ไม่ error
+console.log(user.address?.city);   // Output: undefined</pre></div>
+  <h3>19.2 Nullish Coalescing (??) ค่าสำรองเมื่อเป็น null/undefined</h3>
+  <div class="codebox no-name"><pre>let username = null;
+console.log(username ?? "Guest");  // Output: Guest
+
+// ต่างจาก || ตรงที่ ?? ยอมรับค่า 0 และ "" ว่าเป็นค่าจริง
+let score = 0;
+console.log(score || 100);  // Output: 100  (|| มองว่า 0 เป็นเท็จ!)
+console.log(score ?? 100);  // Output: 0    (?? มองแค่ null/undefined)</pre></div>
+  <h3>19.3 Shorthand Property ชื่อคีย์ตรงกับชื่อตัวแปร เขียนทีเดียวพอ</h3>
+  <div class="codebox no-name"><pre>const name = "John";
+const age = 30;
+
+// แบบเก่า: { name: name, age: age }
+const person = { name, age };
+console.log(person);  // Output: { name: 'John', age: 30 }</pre></div>
+</section>
+
+<section id="lab" class="lab">
+  <h2>🧪 Lab ท้ายบท (คาบปฏิบัติ)</h2>
+  <p>เปิด Codespace ของ repo วิชานี้ สร้างโฟลเดอร์ <code>week02-lab</code> แล้วทำโจทย์ทีละข้อ แต่ละข้อสร้างไฟล์ .js แยกกัน รันใน Terminal ด้วย <code>node ชื่อไฟล์.js</code> (หรือปุ่ม ▶ ของ Code Runner) พยายามทำเองก่อนเปิดเฉลยแนวทาง ทำเสร็จอย่าลืมบันทึกขึ้น GitHub ด้วย git 3 จังหวะ (<code>git add .</code> → <code>git commit -m "..."</code> → <code>git push</code> ทบทวนหัวข้อ 2.2)</p>
+
+  <div class="lab-task">
+    <span class="lv">Lab 1 · อุ่นเครื่อง</span>
+    <h4>lab1-variables.js แนะนำตัวด้วย template literal</h4>
+    <ol>
+      <li>ประกาศ <code>const</code> เก็บชื่อ-นามสกุล<b>ของตัวเอง</b> และ <code>let</code> เก็บอายุ</li>
+      <li>ใช้ template literal แสดงข้อความ <code>สวัสดี ฉันชื่อ ... อายุ ... ปี ปีหน้าจะอายุ ... ปี</code> (ช่องสุดท้ายให้คำนวณในสตริง)</li>
+      <li>ทดลองเปลี่ยนค่าตัวแปร const แล้วสังเกต error ที่ได้ จากนั้นคอมเมนต์บรรทัดนั้นทิ้ง</li>
+    </ol>
+    <details><summary>ดูเฉลยแนวทาง</summary>
+      <div class="codebox no-name"><pre>const fullName = "ปลายฟ้า กล้าเรียน";  // ← เปลี่ยนเป็นชื่อของตัวเอง
+let age = 20;
+
+console.log(`สวัสดี ฉันชื่อ ${fullName} อายุ ${age} ปี ปีหน้าจะอายุ ${age + 1} ปี`);
+
+// fullName = "คนอื่น";  // ❌ TypeError: Assignment to constant variable.</pre></div>
+    </details>
+  </div>
+
+  <div class="lab-task">
+    <span class="lv">Lab 2 · ฟังก์ชัน</span>
+    <h4>lab2-grade.js ฟังก์ชันตัดเกรด</h4>
+    <ol>
+      <li>เขียน arrow function <code>getGrade(score)</code> คืนค่า "A" (≥80), "B" (≥70), "C" (≥60), "D" (≥50), "F" (ต่ำกว่านั้น)</li>
+      <li>ให้พารามิเตอร์ score มีค่าเริ่มต้นเป็น 0</li>
+      <li>ทดสอบด้วยคะแนน 85, 72, 44 และเรียกแบบไม่ส่งค่า</li>
+    </ol>
+    <details><summary>ดูเฉลยแนวทาง</summary>
+      <div class="codebox no-name"><pre>const getGrade = (score = 0) =&gt; {
+  if (score &gt;= 80) return "A";
+  if (score &gt;= 70) return "B";
+  if (score &gt;= 60) return "C";
+  if (score &gt;= 50) return "D";
+  return "F";
+};
+
+console.log(getGrade(85));  // A
+console.log(getGrade(72));  // B
+console.log(getGrade(44));  // F
+console.log(getGrade());    // F (ใช้ค่าเริ่มต้น 0)</pre></div>
+    </details>
+  </div>
+
+  <div class="lab-task">
+    <span class="lv">Lab 3 · Object + Destructuring</span>
+    <h4>lab3-student.js ข้อมูลนักศึกษา</h4>
+    <ol>
+      <li>สร้าง object <code>student</code> มี name, studentId, major และ method <code>introduce()</code> ที่ใช้ <code>this</code> แนะนำตัว</li>
+      <li>เพิ่ม property <code>gpa</code> ทีหลัง แล้วลบ <code>major</code> ทิ้ง</li>
+      <li>ใช้ destructuring ดึง <code>name</code> และ <code>gpa</code> ออกมาแสดงผล</li>
+    </ol>
+    <details><summary>ดูเฉลยแนวทาง</summary>
+      <div class="codebox no-name"><pre>const student = {
+  name: "ใบบัว เก่งกล้า",
+  studentId: "660123",
+  major: "IT",
+  introduce() {
+    console.log(`ฉันชื่อ ${this.name} รหัส ${this.studentId}`);
+  }
+};
+
+student.introduce();
+
+student.gpa = 3.45;      // เพิ่ม property
+delete student.major;    // ลบ property
+
+const { name, gpa } = student;
+console.log(`${name} ได้เกรดเฉลี่ย ${gpa}`);</pre></div>
+    </details>
+  </div>
+
+  <div class="lab-task">
+    <span class="lv">Lab 4 · Array Methods</span>
+    <h4>lab4-shop.js วิเคราะห์รายการสินค้า</h4>
+    <p>ใช้ข้อมูลนี้เป็นจุดเริ่ม (copy ได้เลย)</p>
+    <div class="codebox no-name"><pre>const products = [
+  { name: "เมาส์",      price: 350,  inStock: true  },
+  { name: "คีย์บอร์ด",   price: 1200, inStock: true  },
+  { name: "จอมอนิเตอร์",  price: 4500, inStock: false },
+  { name: "หูฟัง",      price: 890,  inStock: true  },
+  { name: "ลำโพง",      price: 1500, inStock: false }
+];</pre></div>
+    <ol>
+      <li>ใช้ <code>map</code> สร้าง array ของข้อความ <code>"ชื่อสินค้า ราคา xxx บาท"</code></li>
+      <li>ใช้ <code>filter</code> หาสินค้าที่มีของและราคาไม่เกิน 1,000 บาท</li>
+      <li>ใช้ <code>reduce</code> หามูลค่ารวมเฉพาะสินค้าที่มีของ (คิดจากข้อ filter ต่อได้)</li>
+      <li>(ท้าทาย) ใช้ spread สร้าง array ใหม่ที่เพิ่มสินค้า 1 ชิ้นโดยไม่แก้ array เดิม</li>
+    </ol>
+    <details><summary>ดูเฉลยแนวทาง</summary>
+      <div class="codebox no-name"><pre>// 1) map
+const labels = products.map(p =&gt; `${p.name} ราคา ${p.price} บาท`);
+console.log(labels);
+
+// 2) filter
+const cheapInStock = products.filter(p =&gt; p.inStock &amp;&amp; p.price &lt;= 1000);
+console.log(cheapInStock);
+
+// 3) reduce ต่อจาก filter
+const totalInStock = products
+  .filter(p =&gt; p.inStock)
+  .reduce((sum, p) =&gt; sum + p.price, 0);
+console.log(totalInStock);  // 2440
+
+// 4) spread เพิ่มสินค้าแบบไม่แก้ของเดิม
+const newProducts = [...products, { name: "เว็บแคม", price: 990, inStock: true }];
+console.log(products.length, newProducts.length);  // 5 6</pre></div>
+    </details>
+  </div>
+
+  <div class="lab-task">
+    <span class="lv">Lab 5 · Class (ฝึกเพิ่มเติม)</span>
+    <h4>lab5-bank.js บัญชีธนาคารจิ๋ว</h4>
+    <ol>
+      <li>สร้าง class <code>BankAccount</code> รับ <code>owner</code> และยอดเริ่มต้น <code>balance</code> (ค่าเริ่มต้น 0)</li>
+      <li>มี method <code>deposit(amount)</code>, <code>withdraw(amount)</code> (ห้ามถอนเกินยอด ให้แจ้งเตือน) และ <code>show()</code></li>
+      <li>สร้าง class <code>SavingAccount extends BankAccount</code> เพิ่ม method <code>addInterest(rate)</code> ที่เพิ่มดอกเบี้ยเข้ายอด</li>
+      <li>ทดสอบ: ฝาก 1000 → ถอน 300 → เติมดอกเบี้ย 2% → แสดงยอด (ควรได้ 714)</li>
+    </ol>
+  </div>
+</section>
+
+<section id="hw" class="lab" style="border-color:#b45309;background:#fffbeb">
+  <h2 style="color:#b45309;border-bottom-color:#fde68a">📮 การส่งงานท้ายคาบ</h2>
+  <p>สัปดาห์นี้เป็นสัปดาห์แรกที่เริ่มเขียนโค้ด ไม่มีการบ้านเพิ่ม ให้ส่ง<b>สิ่งที่ทำตามทั้งหมดในคาบ</b>นี่แหละ</p>
+  <ul>
+    <li>ใน repo ต้องมีโฟลเดอร์ <code>week02</code> ที่มี <code>playground.html</code> (ร่องรอยการทดลองตามบทเรียน เหลือตัวอย่างล่าสุดที่ลองไว้ก็พอ) และโฟลเดอร์ <code>week02-lab</code> ที่มีไฟล์ Lab ที่ทำเสร็จในคาบ (Lab 5 เป็นตัวเลือก ทำได้จะดีมาก)</li>
+    <li>commit + push ขึ้น GitHub แล้วส่ง<b>ลิงก์ repository</b> ในระบบของรายวิชา <b>ภายในก่อนเริ่มคาบครั้งที่ 3 (พฤ 23 ก.ค.)</b></li>
+    <li>เช็คก่อนส่ง: เปิดลิงก์ repo ของตัวเองในหน้าต่างไม่ระบุตัวตน (Incognito) แล้วต้องเห็นไฟล์ครบ</li>
+  </ul>
+</section>
+
+<section id="cheat" class="cheat">
+  <h2>📌 Cheat Sheet สรุปท้ายบท</h2>
+  <h3>ตัวแปรและชนิดข้อมูล</h3>
+  <table>
+    <tr><th>คำสั่ง / แนวคิด</th><th>ตัวอย่าง</th><th>จำไว้ว่า</th></tr>
+    <tr><td><code>const</code></td><td><code>const pi = 3.14;</code></td><td>ค่าคงที่ ใช้เป็นตัวเลือกแรกเสมอ</td></tr>
+    <tr><td><code>let</code></td><td><code>let count = 0;</code></td><td>ค่าที่ต้องเปลี่ยน scope ระดับบล็อก</td></tr>
+    <tr><td><code>var</code></td><td><code>var x = 5;</code></td><td>แบบเก่า หลีกเลี่ยงในโค้ดใหม่</td></tr>
+    <tr><td><code>typeof</code></td><td><code>typeof "hi" // string</code></td><td>เช็คชนิดข้อมูล</td></tr>
+    <tr><td>8 ชนิดข้อมูล</td><td colspan="2">String, Number, BigInt, Boolean, Undefined, Null, Symbol, Object</td></tr>
+  </table>
+  <h3>ฟังก์ชัน</h3>
+  <table>
+    <tr><th>รูปแบบ</th><th>ตัวอย่าง</th></tr>
+    <tr><td>ประกาศปกติ</td><td><code>function add(a, b) { return a + b; }</code></td></tr>
+    <tr><td>Arrow เต็มรูป</td><td><code>const add = (a, b) =&gt; { return a + b; };</code></td></tr>
+    <tr><td>Arrow ย่อสุด</td><td><code>const add = (a, b) =&gt; a + b;</code></td></tr>
+    <tr><td>ค่าเริ่มต้น</td><td><code>function greet(name = "Guest") {...}</code></td></tr>
+    <tr><td>Rest parameter</td><td><code>function sum(...nums) {...}</code></td></tr>
+  </table>
+  <h3>ES6+</h3>
+  <table>
+    <tr><th>ฟีเจอร์</th><th>ตัวอย่าง</th><th>ใช้ทำอะไร</th></tr>
+    <tr><td>Template literal</td><td><code>`สวัสดี ${name}`</code></td><td>แทรกตัวแปรในข้อความ</td></tr>
+    <tr><td>Destructuring (object)</td><td><code>const { name, age } = person;</code></td><td>แกะคีย์เป็นตัวแปร</td></tr>
+    <tr><td>Destructuring (array)</td><td><code>const [a, b] = arr;</code></td><td>แกะตามตำแหน่ง</td></tr>
+    <tr><td>Spread</td><td><code>[...arr1, ...arr2]</code> / <code>{...obj, key: v}</code></td><td>รวม/คัดลอกข้อมูล</td></tr>
+    <tr><td>map</td><td><code>arr.map(x =&gt; x * 2)</code></td><td>แปลงทุกตัว → array ใหม่</td></tr>
+    <tr><td>filter</td><td><code>arr.filter(x =&gt; x &gt; 10)</code></td><td>คัดตัวที่ผ่านเงื่อนไข</td></tr>
+    <tr><td>reduce</td><td><code>arr.reduce((s, x) =&gt; s + x, 0)</code></td><td>ยุบเหลือค่าเดียว</td></tr>
+    <tr><td>Class</td><td><code>class Dog extends Animal {...}</code></td><td>พิมพ์เขียว + สืบทอด</td></tr>
+    <tr><td>Module</td><td><code>import { add } from './m.js'</code></td><td>แยกโค้ดเป็นไฟล์</td></tr>
+    <tr><td>Optional chaining</td><td><code>user.address?.city</code></td><td>กัน error จาก null</td></tr>
+    <tr><td>Nullish coalescing</td><td><code>value ?? "ค่าสำรอง"</code></td><td>ค่าสำรองเมื่อ null/undefined</td></tr>
+  </table>
+  <h3>เครื่องมือ</h3>
+  <table>
+    <tr><th>คำสั่ง / การกระทำ</th><th>ความหมาย</th></tr>
+    <tr><td>ปุ่ม <b>&lt;&gt; Code</b> → Codespaces → Create codespace</td><td>สร้าง Codespace จาก repo (github.com/codespaces เพื่อเปิดตัวเดิม)</td></tr>
+    <tr><td>≡ → Open in VS Code Desktop</td><td>เปิด Codespace ด้วย VS Code ในเครื่อง (วิธีหลัก) / เปิดในเบราว์เซอร์ = ทางเลือก</td></tr>
+    <tr><td>≡ → Stop Current Codespace</td><td>ปิด Codespace เมื่อเลิกใช้ (ปล่อยว่างไว้ระบบจะหยุดให้เองใน 30 นาที)</td></tr>
+    <tr><td><code>pwd</code> / <code>ls</code> / <code>cd</code> / <code>mkdir</code> / <code>touch</code></td><td>Terminal พื้นฐาน: อยู่ไหน / ดูไฟล์ / ย้ายโฟลเดอร์ / สร้างโฟลเดอร์ / สร้างไฟล์</td></tr>
+    <tr><td><code>git add .</code> → <code>git commit -m "..."</code> → <code>git push</code></td><td>git 3 จังหวะ บันทึกงานขึ้น GitHub (หรือใช้แถบ Source Control)</td></tr>
+    <tr><td><code>git status</code> / <code>git log --oneline</code> / <code>git pull</code></td><td>เช็คสถานะ / ดูประวัติ / ดึงเวอร์ชันล่าสุดลงมา</td></tr>
+    <tr><td><code>node -v</code> / <code>npm -v</code></td><td>เช็คเวอร์ชัน Node.js / npm</td></tr>
+    <tr><td><code>node app.js</code></td><td>รันไฟล์ JavaScript ด้วย Node ใน Terminal</td></tr>
+    <tr><td><code>Ctrl+Alt+N</code></td><td>รันไฟล์ด้วย Code Runner</td></tr>
+    <tr><td>คลิกขวา → Open with Live Server</td><td>เปิดหน้าเว็บแบบรีเฟรชอัตโนมัติ (Codespaces จะ forward port ให้ กด Open in Browser)</td></tr>
+    <tr><td><code>playground.html</code> (หัวข้อ 4.1)</td><td>สนามทดลองประจำบท วางโค้ดแล้วกด Ctrl+S ดูผล console.log บนหน้าเว็บ</td></tr>
+  </table>
+  <div class="tip"><b>สัปดาห์หน้า (ครั้งที่ 3):</b> นำ JavaScript ไปคุยกับหน้าเว็บจริง DOM และ Events สร้างหน้าเว็บที่โต้ตอบได้ อย่าลืมติดตั้ง Live Server มาให้พร้อม!</div>
+</section>
+
+</div>
+<a class="top-link" href="#top" title="กลับขึ้นบน">↑</a>
+<footer>เอกสารประกอบการสอน 520 341 Client Side Web Programming · ครั้งที่ 2 · ภาคการศึกษา 1/2569</footer>
+<script>
+document.querySelectorAll('.codebox:not(.no-copy)').forEach(function(box){
+  var pre = box.querySelector('pre');
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.type = 'button';
+  btn.textContent = '📋 Copy';
+  btn.addEventListener('click', function(){
+    var text = pre.innerText;
+    function done(){
+      btn.textContent = '✅ Copied!';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent='📋 Copy'; btn.classList.remove('copied'); },1600);
+    }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e){ alert('คัดลอกไม่สำเร็จ กรุณาเลือกโค้ดแล้วกด Ctrl+C'); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  });
+  box.appendChild(btn);
+});
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"4676634ef8944de687428cc493b21542","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
