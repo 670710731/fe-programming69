@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<style>
+  .dark { background: #000000; color: #eee; }
+</style>
+</head>
+<body>
+
+<h1 id="msg">สลับโหมด</h1>
+<button id="btn">โหมดมืด</button>
+
+<script>
+const msg = document.getElementById("msg");
+const btn = document.getElementById("btn");
+
+//msg.classList.add("dark");      // เพิ่มคลาส
+//msg.classList.remove("dark");   // ถอดคลาส
+//console.log(msg.classList.contains("dark"));  // เช็คว่ามีคลาสไหม → false
+
+// toggle: มีก็ถอด ไม่มีก็ใส่ เหมาะกับปุ่มเปิด/ปิด
+/*
+document.getElementById("btn").onclick = function() {
+  msg.classList.toggle("dark");
+  document.getElementById("btn").textContent = msg.classList.contains("dark") ? "โหมดสว่าง" : "โหมดมืด";
+};
+*/
+document.getElementById("btn").addEventListener("click", () => {
+    msg.classList.toggle("dark");
+    btn.textContent = msg.classList.contains("dark") ? "โหมดสว่าง" : "โหมดมืด";
+  });
+</script>
+
+</body>
+</html>
